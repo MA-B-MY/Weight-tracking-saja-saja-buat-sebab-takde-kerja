@@ -1,0 +1,548 @@
+:root {
+    --bg-ghost: #F8F8FF;
+    --card-bg: #FFFFFF;
+    --ink: #18181B;
+    --muted: #52525B;
+    --accent: #2563EB;
+    --accent-soft: #EFF6FF;
+    --success-bg: #DCFCE7;
+    --success-border: #15803D;
+    --error-bg: #FEE2E2;
+    --error-border: #B91C1C;
+    --warn-bg: #FEF9C3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-ghost);
+    background-image: 
+        linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 18px 14px 32px;
+}
+
+.hud-container {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* Header HUD */
+.hud-header {
+    background: var(--card-bg);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0px var(--ink);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    border-bottom: 2px dashed #CBD5E1;
+    padding-bottom: 10px;
+}
+
+.title-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-row h1 {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.badge {
+    background: var(--ink);
+    color: var(--bg-ghost);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 8px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    background: var(--bg-ghost);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0px var(--ink);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 5px 10px;
+}
+
+.nav-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.datetime-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.dt-box {
+    background: var(--bg-ghost);
+    border: 1.5px solid var(--ink);
+    padding: 8px 10px;
+}
+
+.dt-label {
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+}
+
+.dt-value {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* Status Banner */
+.alert {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0px var(--ink);
+}
+
+.alert.success {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: #14532D;
+}
+
+.alert.error {
+    background: var(--error-bg);
+    border-color: var(--error-border);
+    color: #7F1D1D;
+}
+
+/* Profile Summary Strip (Main HUD) */
+.profile-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0px var(--ink);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.strip-right {
+    text-align: right;
+}
+
+.strip-label {
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.strip-val {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.strip-highlight {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* Cards & Forms */
+.stat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0px var(--ink);
+    padding: 14px;
+}
+
+.stat-card.card-locked {
+    background: #F4F4F5;
+    border-color: #71717A;
+    box-shadow: 3px 3px 0px #71717A;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 6px;
+}
+
+.stat-top label,
+.step-title {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.84rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.tag-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.stat-tag {
+    background: var(--bg-ghost);
+    border: 1px solid var(--ink);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    color: var(--accent);
+}
+
+.freq-badge {
+    border: 1px solid var(--ink);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 2px 6px;
+}
+
+.freq-badge.daily {
+    background: var(--success-bg);
+    color: #14532D;
+}
+
+.freq-badge.weekly {
+    background: var(--warn-bg);
+    color: #713F12;
+}
+
+/* Weekly Status Banners inside Cards */
+.wk-banner {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 7px 9px;
+    margin-bottom: 9px;
+    border: 1.5px solid var(--ink);
+    line-height: 1.35;
+}
+
+.wk-banner.due {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #1E3A8A;
+}
+
+.wk-banner.late {
+    background: var(--warn-bg);
+    border-color: #B45309;
+    color: #78350F;
+}
+
+.wk-banner.done {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: #14532D;
+}
+
+.wk-missed-note {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #B91C1C;
+    margin-bottom: 8px;
+}
+
+/* Two-Column Height/Weight */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.sub-label {
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--bg-ghost);
+    border: 2px solid var(--ink);
+    padding: 0 10px;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--accent);
+    background: #FFFFFF;
+}
+
+.input-wrap.input-disabled {
+    background: #E4E4E7;
+    border-color: #A1A1AA;
+}
+
+.input-wrap input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 11px 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    outline: none;
+}
+
+.input-wrap input:disabled {
+    color: #71717A;
+    font-size: 0.9rem;
+    cursor: not-allowed;
+}
+
+.unit {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-left: 6px;
+}
+
+/* Setup Activity Tier Cards */
+.tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tier-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg-ghost);
+    border: 1.5px solid var(--ink);
+    padding: 10px;
+    cursor: pointer;
+}
+
+.tier-option:has(input:checked) {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    box-shadow: 2px 2px 0px var(--accent);
+}
+
+.tier-option input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--accent);
+    transform: scale(1.15);
+}
+
+.tier-name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 2px;
+}
+
+.tier-rate {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* Live Protein Preview Box */
+.calc-box {
+    background: var(--ink);
+    color: var(--bg-ghost);
+    padding: 12px;
+    border: 2px solid var(--ink);
+    text-align: center;
+}
+
+.calc-label {
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.5px;
+    color: #A1A1AA;
+    margin-bottom: 4px;
+}
+
+.calc-result {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #4ADE80;
+    margin-bottom: 3px;
+}
+
+.calc-note {
+    display: block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.7rem;
+    color: #D4D4D8;
+}
+
+/* Frequency Schedule Rows */
+.rec-note {
+    background: var(--warn-bg);
+    border: 1.5px dashed var(--ink);
+    padding: 8px 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+.freq-block {
+    border-top: 1px solid #E4E4E7;
+    padding: 9px 0;
+}
+
+.freq-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.freq-name {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.freq-toggle {
+    display: flex;
+    gap: 6px;
+}
+
+.freq-pill {
+    cursor: pointer;
+}
+
+.freq-pill input {
+    display: none;
+}
+
+.freq-pill span {
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 9px;
+    background: var(--bg-ghost);
+    border: 1.5px solid var(--ink);
+    color: var(--muted);
+}
+
+.freq-pill input:checked + span {
+    background: var(--ink);
+    color: var(--bg-ghost);
+}
+
+/* Day-of-week Picker */
+.day-picker-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    padding: 7px 10px;
+    gap: 8px;
+}
+
+.day-picker-row.hidden {
+    display: none;
+}
+
+.day-picker-row label {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #1E3A8A;
+}
+
+.day-select {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    border: 1.5px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    outline: none;
+}
+
+/* Submit Button */
+.save-btn {
+    margin-top: 4px;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0px var(--ink);
+    padding: 15px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.save-btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px var(--ink);
+}
+
+.save-btn:disabled {
+    background: #71717A;
+    box-shadow: 3px 3px 0px #3F3F46;
+    cursor: not-allowed;
+}

@@ -1,0 +1,13 @@
+{
+    "height": "176.0",
+    "weight": "110.7",
+    "tier": "regular",
+    "protein_min": 102,
+    "protein_max": 136,
+    "freq_protein": "daily",
+    "day_protein": "Sunday",
+    "freq_weight": "weekly",
+    "day_weight": "Friday",
+    "freq_stomach": "weekly",
+    "day_stomach": "Friday"
+}
